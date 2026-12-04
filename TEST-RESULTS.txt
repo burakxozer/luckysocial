@@ -1,0 +1,5 @@
+Lucky Social V1.2.1 verification
+PASS: Node syntax checks for app.js and sw.js.
+PASS: Chromium local inline HTML/CSS/JS, mocked signed-out Auth, 320/390/768/1440px landing and auth forms no horizontal overflow, login/signup switch, return to landing, signup and login calls dispatch expected username-derived email; no JS exceptions.
+PASS: service worker mocked push handler resolves original full logo and monochrome badge under correct site scope.
+Backend unchanged from V1.2. NOT RUN: hosted site, live Supabase Auth, OAuth, Cron, real video publication, real phone notifications or Drive deletion. Browser direct URL access blocked in test environment; inline tests do not verify GitHub deployment.

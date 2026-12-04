@@ -1,0 +1,5 @@
+/* Lucky Social push-only service worker. No caching of credentials or API responses. */
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch{}e.waitUntil(self.registration.showNotification(String(p.title||'Lucky Social').slice(0,100),{body:String(p.body||'Yeni bildirim var.').slice(0,220),icon:new URL('assets/icon-512.png',self.registration.scope).href,badge:new URL('assets/notification-badge.png',self.registration.scope).href,tag:p.id||'lucky-social',data:{url:new URL('./',self.registration.scope).href}}));});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const url=new URL('./',self.registration.scope).href;const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=clients.find(c=>c.url.startsWith(url));if(c){await c.focus();return;}await self.clients.openWindow(url);})());});
